@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Maximum CPU Ready %",
+    "formula": "max(${adaptertype=VMWARE, objecttype=VirtualMachine, metric=cpu|readyPct, depth=3})",
+    "object_scope": "Cluster / Custom Group / Application Group",
+    "use_case": "Find highest CPU Ready VM in scope"
+  },
+  {
+    "name": "Maximum Memory Balloon %",
+    "formula": "max(${adaptertype=VMWARE, objecttype=VirtualMachine, metric=mem|balloonPct, depth=3})",
+    "object_scope": "Cluster / Custom Group / Application Group",
+    "use_case": "Detect memory pressure"
+  },
+  {
+    "name": "Sum Provisioned vCPUs",
+    "formula": "sum(${adaptertype=VMWARE, objecttype=VirtualMachine, metric=cpu|corecount_provisioned, depth=3})",
+    "object_scope": "Custom Group / Cluster",
+    "use_case": "Aggregate provisioned vCPUs"
+  },
+  {
+    "name": "Count CPU Usage Above 60%",
+    "formula": "count(${adaptertype=VMWARE, objecttype=VirtualMachine, metric=cpu|usage_average, depth=8, where=($value > 60)})",
+    "object_scope": "Cluster / Custom Group",
+    "use_case": "Capacity hot workload count"
+  },
+  {
+    "name": "Total Undersized VMs at Cluster Level",
+    "formula": "SUM(${adaptertype=VMWARE, objecttype=VirtualMachine, metric=summary|undersized, depth=2})",
+    "object_scope": "Cluster Compute Resource",
+    "use_case": "Cluster right-sizing view"
+  },
+  {
+    "name": "Total Oversized VMs at Cluster Level",
+    "formula": "SUM(${adaptertype=VMWARE, objecttype=VirtualMachine, metric=summary|isOversized, depth=2})",
+    "object_scope": "Cluster Compute Resource",
+    "use_case": "Cluster right-sizing view"
+  }
+]

@@ -1,0 +1,13 @@
+# GitHub Push Commands
+
+# 1. Create a GitHub repository named:
+#    aria-operations-supermetrics-interview-guide
+
+# 2. From this folder, run:
+
+git init
+git add .
+git commit -m "Add VMware Aria Operations Super Metrics interview guide"
+git branch -M main
+git remote add origin https://github.com/<your-username>/aria-operations-supermetrics-interview-guide.git
+git push -u origin main
